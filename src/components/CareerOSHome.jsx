@@ -6,6 +6,7 @@ import {
   Sunrise, Target,
 } from 'lucide-react'
 import CompanyLogo from './CompanyLogo.jsx'
+import TiSpaceDashboard from './TiSpaceDashboard.jsx'
 import { api } from '../api.js'
 import {
   deriveTodaysFocus,
@@ -118,6 +119,8 @@ export default function CareerOSHome({
           <p className="cos-sub">Here's what matters right now.</p>
         )}
       </header>
+
+      <TiSpaceDashboard />
 
       {!loaded ? (
         <HomeSkeleton />
