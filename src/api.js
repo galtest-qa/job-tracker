@@ -2,6 +2,7 @@ import { supabase } from './lib/supabase.js'
 import { callOpenAI } from './lib/openai.js'
 import { getCandidateContext } from './lib/candidateContext.js'
 import { FIXED_COLUMNS, guessFixedColumn } from './lib/columns.js'
+import { recentTiSpaceCutoff } from './lib/tiSpaceJobs.js'
 
 // ── Interview knowledge base helpers ──────────────────────────────────────
 
@@ -148,6 +149,25 @@ export async function initUserData() {
 // ── API (same interface as before) ──
 
 export const api = {
+  getTiSpaceJobs: async () => {
+    const userId = await getUserId()
+    const jobs = []
+    for (let offset = 0; ; offset += 1000) {
+      const page = throwIfError(await supabase.from('ti_space_jobs').select('external_id,role,company,link,published_on')
+        .eq('user_id', userId).gte('published_on', recentTiSpaceCutoff())
+        .order('published_on', { ascending: false }).order('external_id', { ascending: false })
+        .range(offset, offset + 999))
+      jobs.push(...page)
+      if (page.length < 1000) return jobs
+    }
+  },
+
+  importTiSpaceJobs: async (jobs) => {
+    const userId = await getUserId()
+    if (!jobs.length) return
+    throwIfError(await supabase.from('ti_space_jobs').upsert(jobs.map(job => ({ ...job, user_id: userId })), { onConflict: 'user_id,external_id' }))
+  },
+
   // Jobs
   getJobs: async () => {
     const userId = await getUserId()
