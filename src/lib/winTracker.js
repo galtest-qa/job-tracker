@@ -1,7 +1,9 @@
+import { localDateStr } from './localDate.js'
+
 function dateKey(daysAgo = 0) {
   const d = new Date()
   d.setDate(d.getDate() - daysAgo)
-  return `wins_${d.toISOString().slice(0, 10)}`
+  return `wins_${localDateStr(d)}`
 }
 
 export function trackWin(type, data = {}) {
