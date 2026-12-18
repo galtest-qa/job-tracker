@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import CompanyLogo from './CompanyLogo.jsx'
 import { api } from '../api.js'
 import { getWinsForDate, getWinsForPeriod } from '../lib/winTracker.js'
+import { localDateStr } from '../lib/localDate.js'
 import { getStage, isPreApply, isApplied, isInterview, isTerminal } from '../lib/columns.js'
 
 const TYPE_META = {
@@ -490,15 +491,16 @@ function ProgressSection({ jobs, goals, onSaveGoals }) {
 
   const dayData = Array.from({ length: 7 }, (_, i) => {
     const daysAgo = 6 - i
-    const d = new Date(Date.now() - daysAgo * 86400000)
-    const dateStr = d.toISOString().slice(0, 10)
+    const d = new Date()
+    d.setDate(d.getDate() - daysAgo)
+    const dateStr = localDateStr(d)
     const wins = getWinsForDate(daysAgo)
-    const added    = jobs.filter(j => (j.created_at || '').slice(0, 10) === dateStr).length
+    const added    = jobs.filter(j => localDateStr(j.created_at) === dateStr).length
     const analyzed = wins.filter(w => w.type === 'analyzed').length
     const tailored = wins.filter(w => w.type === 'tailored').length
     const appliedWins = wins.filter(w => w.type === 'applied').length
     const appliedJobs = jobs.filter(j =>
-      isApplied(j.status) && (j.updated_at || '').slice(0, 10) === dateStr
+      isApplied(j.status) && localDateStr(j.updated_at) === dateStr
     ).length
     const applied = Math.max(appliedWins, appliedJobs)
     return {
