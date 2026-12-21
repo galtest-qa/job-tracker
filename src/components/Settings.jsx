@@ -782,7 +782,7 @@ export default function Settings({
   const renderExtension = () => (
     <>
       <p className="settings-guide-text">
-        Save LinkedIn jobs to your board, or copy dated TI Space results into your weekly dashboard.
+        Browse LinkedIn and save jobs to your board with one click — title, company, and description included. No copy-pasting.
       </p>
 
       <details className="settings-details" {...(!hasExtension ? { open: true } : {})}>
@@ -813,7 +813,6 @@ export default function Settings({
 
           <p><strong>Step 4: Start saving jobs</strong></p>
           <p>Go to any LinkedIn job page — you'll see a blue <strong>"+ Save to Tracker"</strong> button. Click it and the job lands in your Backlog.</p>
-          <p>For TI Space, sign in on its AI jobs page and click <strong>Copy jobs to Job Tracker</strong>. Paste the copied list into the import panel on Home. TI Space copying does not require the extension connection code.</p>
         </div>
       </details>
 

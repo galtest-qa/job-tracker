@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Job Tracker",
-  "version": "2.1",
-  "description": "Save LinkedIn jobs and copy TI Space jobs to your dashboard",
+  "name": "Job Tracker - Save from LinkedIn",
+  "version": "2.0",
+  "description": "One-click save LinkedIn jobs to your Job Tracker",
   "permissions": ["activeTab", "storage"],
   "host_permissions": [
     "https://*.supabase.co/*"
@@ -15,11 +15,6 @@
     {
       "matches": ["https://www.linkedin.com/*"],
       "js": ["content.js"],
-      "css": ["styles.css"]
-    },
-    {
-      "matches": ["https://jobs.ti-space.com/ai*", "https://jobs.ti-space.com/board*"],
-      "js": ["ti-space.js"],
       "css": ["styles.css"]
     }
   ],
