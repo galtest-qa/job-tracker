@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+machine=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
+. "$machine/environment"
+exec node "$(dirname "$0")/runtime.mjs" stop

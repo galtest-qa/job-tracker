@@ -1,0 +1,22 @@
+schema = 1
+mode = "driver"
+goal = "The Job Tracker API is up, and the agent can create a disposable job and observe the same company and role when reading it back."
+depends_on = []
+[requirements]
+capabilities = []
+vcpus = 2
+memory_mb = 4096
+disk_gb = 25
+image = "ghcr.io/islo-labs/islo-runner:latest"
+[environment]
+required = []
+optional = ["OPENAI_API_KEY", "TELEGRAM_BOT_TOKEN"]
+[timeouts]
+install_seconds = 600
+start_seconds = 60
+start_verification_seconds = 60
+health_seconds = 15
+stop_seconds = 30
+status_seconds = 15
+build_seconds = 300
+test_seconds = 60

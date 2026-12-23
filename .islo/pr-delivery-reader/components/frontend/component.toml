@@ -1,0 +1,22 @@
+schema = 1
+mode = "passive"
+goal = "Build Job Maker's React frontend and validate TI Space job import and ordering with the CI regression tests."
+depends_on = []
+[requirements]
+capabilities = []
+vcpus = 2
+memory_mb = 4096
+disk_gb = 25
+image = "ghcr.io/islo-labs/islo-runner:latest"
+[environment]
+required = []
+optional = []
+[timeouts]
+install_seconds = 600
+build_seconds = 300
+test_seconds = 60
+start_seconds = 60
+start_verification_seconds = 60
+health_seconds = 15
+stop_seconds = 30
+status_seconds = 15

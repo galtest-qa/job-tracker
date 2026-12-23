@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+machine=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
+. "$machine/environment"
+cd "$machine/../.."
+exec node --test src/lib/tiSpaceJobs.test.js
