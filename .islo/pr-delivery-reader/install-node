@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+. "$(dirname "$0")/environment"
+if [ -x "$ISLO_NODE_HOME/bin/node" ] && "$ISLO_NODE_HOME/bin/node" --version | grep -q '^v22\.'; then exit 0; fi
+case "$(uname -m)" in x86_64) arch=x64 ;; aarch64) arch=arm64 ;; *) echo 'Unsupported Node architecture' >&2; exit 1 ;; esac
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+curl -fsSL https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt -o "$tmp/SHASUMS256.txt"
+archive=$(awk -v suffix="-linux-$arch.tar.xz" 'index($2, suffix) && substr($2, length($2)-length(suffix)+1)==suffix { print $2 }' "$tmp/SHASUMS256.txt")
+[ -n "$archive" ]
+curl -fsSL "https://nodejs.org/dist/latest-v22.x/$archive" -o "$tmp/$archive"
+(cd "$tmp" && grep "  $archive\$" SHASUMS256.txt | sha256sum -c -)
+mkdir -p "$ISLO_NODE_HOME"
+tar -xJf "$tmp/$archive" --strip-components=1 -C "$ISLO_NODE_HOME"
+node --version
+npm --version

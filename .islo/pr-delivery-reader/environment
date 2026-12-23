@@ -1,0 +1,6 @@
+#!/bin/sh
+# Source this file using the calling script's own location.
+ISLO_NODE_HOME="/workspace/.islo/toolchains/pr-delivery-reader/node-22"
+export ISLO_NODE_HOME
+PATH="$ISLO_NODE_HOME/bin:$PATH"
+export PATH
