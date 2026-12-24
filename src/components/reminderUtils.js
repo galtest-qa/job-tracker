@@ -49,7 +49,9 @@ export function formatDue(reminder) {
     if (diffMins < 60) return `in ${diffMins}m`
     return `in ${diffHours}h`
   }
-  if (diffDays <= 7) return `in ${diffDays}d`
+  const calendarDays = (Date.UTC(due.getFullYear(), due.getMonth(), due.getDate())
+    - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000
+  if (calendarDays <= 7) return `in ${calendarDays}d`
   return due.toLocaleDateString()
 }
 
